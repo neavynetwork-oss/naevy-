@@ -1,0 +1,543 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NAEVY explores science, technology, the world and sport through clear, curious stories.">
+  <meta name="theme-color" content="#17191d">
+  <title>NAEVY — Discover More. Know More.</title>
+  <style>
+    :root {
+      --ink: #17191d;
+      --paper: #f5f2eb;
+      --muted: #77736c;
+      --line: #ddd8ce;
+      --gold: #b99a62;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .top {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .wrap {
+      width: min(1160px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      border-bottom: 1px solid #44464a;
+    }
+
+    .logo {
+      font: 800 29px/1 Arial, sans-serif;
+      letter-spacing: 3px;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      font: 12px Arial, sans-serif;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    nav a { color: #dedbd4; }
+    nav a:hover { color: var(--gold); }
+
+    .menu {
+      display: none;
+      background: none;
+      border: 1px solid #666;
+      color: white;
+      padding: 8px 12px;
+    }
+
+    .hero {
+      padding: 70px 0 58px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font: 11px Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: .98;
+      letter-spacing: -2px;
+      margin: 18px 0;
+    }
+
+    .intro {
+      font: 17px/1.7 Arial, sans-serif;
+      color: #c9c5bd;
+      max-width: 480px;
+    }
+
+    .hero-image {
+      min-height: 350px;
+      background:
+        linear-gradient(0deg, rgba(0,0,0,.45), transparent 65%),
+        url('https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1400&q=85')
+        center/cover;
+      position: relative;
+    }
+
+    .hero-label {
+      position: absolute;
+      bottom: 22px;
+      left: 22px;
+      color: white;
+      font: 11px Arial, sans-serif;
+      letter-spacing: 2px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 14px 20px;
+      background: var(--gold);
+      color: #17191d;
+      font: 700 11px Arial, sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .section { padding: 58px 0; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 15px;
+      margin-bottom: 25px;
+    }
+
+    h2 {
+      font-size: 34px;
+      margin: 0;
+      letter-spacing: -.8px;
+    }
+
+    .section-head span {
+      font: 11px Arial, sans-serif;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .category {
+      padding: 25px 20px;
+      border: 1px solid var(--line);
+      min-height: 130px;
+      transition: .2s;
+    }
+
+    .category:hover {
+      background: #eae5da;
+      transform: translateY(-3px);
+    }
+
+    .category small {
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+    }
+
+    .category h3 {
+      font-size: 23px;
+      margin: 14px 0 6px;
+    }
+
+    .category p {
+      font: 13px/1.5 Arial, sans-serif;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .articles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card { background: white; }
+
+    .card img {
+      display: block;
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+    }
+
+    .card-body { padding: 20px; }
+
+    .tag {
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1.4px;
+      color: #987b4c;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      font-size: 23px;
+      line-height: 1.15;
+      margin: 11px 0;
+    }
+
+    .card p {
+      font: 13px/1.65 Arial, sans-serif;
+      color: var(--muted);
+    }
+
+    .read {
+      font: 11px Arial, sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 4px;
+    }
+
+    .note {
+      padding: 18px 20px;
+      background: #ebe6dc;
+      border-left: 3px solid var(--gold);
+      font: 13px/1.6 Arial, sans-serif;
+      color: #5f5a52;
+    }
+
+    .newsletter {
+      background: #e9e4da;
+      padding: 45px;
+      text-align: center;
+    }
+
+    .newsletter p {
+      font: 14px/1.6 Arial, sans-serif;
+      color: var(--muted);
+    }
+
+    .newsletter form {
+      display: flex;
+      max-width: 470px;
+      margin: 22px auto 0;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid #c9c2b5;
+      background: white;
+      font: 14px Arial;
+    }
+
+    button {
+      border: 0;
+      background: var(--ink);
+      color: white;
+      padding: 0 18px;
+      font: 11px Arial;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    footer {
+      background: var(--ink);
+      color: #d8d3ca;
+      padding: 38px 0;
+      font: 12px/1.8 Arial, sans-serif;
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .foot strong {
+      font: 800 22px Arial;
+      letter-spacing: 2px;
+      color: white;
+    }
+
+    .foot a {
+      color: #d8d3ca;
+      margin-right: 16px;
+    }
+
+    @media(max-width:760px) {
+      nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        right: 20px;
+        background: #24262a;
+        padding: 18px;
+        z-index: 5;
+        flex-direction: column;
+      }
+
+      .menu { display: block; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 48px 0;
+      }
+
+      .hero-image { min-height: 260px; }
+
+      .categories { grid-template-columns: repeat(2, 1fr); }
+      .articles { grid-template-columns: 1fr; }
+      .section { padding: 42px 0; }
+      .newsletter { padding: 30px 18px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top">
+    <div class="wrap">
+
+      <header>
+        <a class="logo" href="#">
+          NAEVY<span style="color:#b99a62">.</span>
+        </a>
+
+        <nav id="nav">
+          <a href="#world">World</a>
+          <a href="#technology">Technology</a>
+          <a href="#science">Science</a>
+          <a href="#sports">Sports</a>
+          <a href="#about">About</a>
+        </nav>
+
+        <button class="menu" id="menu" aria-label="Toggle navigation">
+          MENU
+        </button>
+      </header>
+
+      <section class="hero">
+        <div>
+          <div class="eyebrow">
+            Independent curiosity · Global perspective
+          </div>
+
+          <h1>Discover more.<br>Know more.</h1>
+
+          <p class="intro">
+            Stories, discoveries and ideas that expand your world.
+            Explore the questions shaping our planet, our technology
+            and our future.
+          </p>
+
+          <a class="btn" href="#latest">Explore the latest</a>
+        </div>
+
+        <div class="hero-image" role="img"
+             aria-label="Planet Earth viewed from space">
+          <div class="hero-label">
+            A WORLD OF IDEAS, WAITING TO BE EXPLORED
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <main class="wrap">
+
+    <section class="section" id="explore">
+      <div class="section-head">
+        <h2>Explore the world</h2>
+        <span>Four ways to discover</span>
+      </div>
+
+      <div class="categories">
+
+        <a class="category" id="world" href="#latest">
+          <small>01 / PLANET</small>
+          <h3>World</h3>
+          <p>Places, people, nature and global stories.</p>
+        </a>
+
+        <a class="category" id="technology" href="#latest">
+          <small>02 / INNOVATION</small>
+          <h3>Technology</h3>
+          <p>Ideas and inventions shaping tomorrow.</p>
+        </a>
+
+        <a class="category" id="science" href="#latest">
+          <small>03 / DISCOVERY</small>
+          <h3>Science & Space</h3>
+          <p>The universe, research and big questions.</p>
+        </a>
+
+        <a class="category" id="sports" href="#latest">
+          <small>04 / COMPETITION</small>
+          <h3>Sports</h3>
+          <p>Football, records, tactics and stories.</p>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="section" id="latest">
+      <div class="section-head">
+        <h2>Latest stories</h2>
+        <span>Curiosity starts here</span>
+      </div>
+
+      <div class="articles">
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80"
+               alt="Colourful nebula in deep space">
+
+          <div class="card-body">
+            <div class="tag">Science & Space</div>
+            <h3>How are stars born in enormous clouds of gas?</h3>
+            <p>
+              A look at the stellar nurseries where gravity begins
+              the process of creating stars.
+            </p>
+            <a class="read" href="#editorial-note">Read article →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80"
+               alt="Computer circuit board">
+
+          <div class="card-body">
+            <div class="tag">Technology</div>
+            <h3>What happens inside a smartphone?</h3>
+            <p>
+              Explore the tiny components that help your phone
+              communicate, calculate and connect.
+            </p>
+            <a class="read" href="#editorial-note">Read article →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80"
+               alt="Mountain landscape">
+
+          <div class="card-body">
+            <div class="tag">World</div>
+            <h3>Why are Earth's landscapes so different?</h3>
+            <p>
+              Mountains, valleys and coastlines reveal a planet
+              that is always changing.
+            </p>
+            <a class="read" href="#editorial-note">Read article →</a>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="note" id="editorial-note">
+        <strong>Editorial preview:</strong>
+        These are sample story cards to demonstrate the design.
+        Replace them with researched, original articles before
+        launching or applying for advertising.
+      </p>
+    </section>
+
+    <section class="section" id="about">
+      <div class="newsletter">
+
+        <div class="eyebrow">The NAEVY perspective</div>
+
+        <h2>Stay curious.</h2>
+
+        <p>
+          NAEVY is being built as a home for accessible,
+          thoughtful stories about the world around us.
+        </p>
+
+        <form onsubmit="event.preventDefault();alert('Thanks for your interest. Newsletter signup will be connected before launch.');">
+          <input type="email"
+                 placeholder="Your email address"
+                 aria-label="Your email address"
+                 required>
+
+          <button type="submit">Join us</button>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+
+      <div>
+        <strong>NAEVY.</strong><br>
+        Discover More. Know More.<br>
+        Independent information for curious minds.
+      </div>
+
+      <div>
+        <a href="#about">About</a>
+        <a href="mailto:hello@naevy.com">Contact</a>
+        <a href="#">Privacy</a>
+        <a href="#">Editorial policy</a>
+        <br>
+        <span>© <span id="year"></span> NAEVY. All rights reserved.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+
+    document.getElementById('menu').addEventListener('click', () => {
+      const n = document.getElementById('nav');
+      n.style.display =
+        n.style.display === 'flex' ? 'none' : 'flex';
+    });
+  </script>
+
+</body>
+  </html>
+  
