@@ -112,7 +112,13 @@
     </section>
 
     <section class="section" id="latest">
-      <div class="section-head"><h2>Latest stories</h2><span>Curiosity starts here</span></div>
+     <div class="search-box">
+  <input
+    type="search"
+    id="storySearch"
+    placeholder="Search stories...">
+  <p id="searchMessage">Search NAEVY stories</p>
+     </div> <div class="section-head"><h2>Latest stories</h2><span>Curiosity starts here</span></div>
       <div class="articles">
         <article class="card">
           <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80" alt="Colourful nebula in deep space">
@@ -155,6 +161,30 @@
       const n=document.getElementById('nav');
       n.style.display=n.style.display==='flex'?'none':'flex';
     });
+const searchInput = document.getElementById('storySearch');
+const searchMessage = document.getElementById('searchMessage');
+const storyCards = document.querySelectorAll('#latest .card');
+
+searchInput.addEventListener('input', function() {
+  const query = searchInput.value.toLowerCase().trim();
+  let count = 0;
+
+  storyCards.forEach(function(card) {
+    const matches = card.textContent.toLowerCase().includes(query);
+    card.style.display = matches ? '' : 'none';
+
+    if (matches) count++;
+  });
+
+  if (query === '') {
+    searchMessage.textContent = 'Search NAЕVY stories';
+  } else if (count > 0) {
+    searchMessage.textContent = count + ' stories found';
+  } else {
+    searchMessage.textContent = 'No stories found. Try another search.';
+  }
+});
+    
   </script>
 </body>
           </html>
